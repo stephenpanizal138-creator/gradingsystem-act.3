@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Department Grading System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <img class="brand-logo" src="grading-logo.svg" alt="Grading System Logo" />
+        <div class="brand-title">
+          <h1>IT Department Grading System</h1>
+          <div class="brand-sub">Smart component-based grading</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label for="studentName">Student Name</label>
+        <input id="studentName" type="text" placeholder="Enter student name" />
+      </div>
+      <div>
+        <label for="section">Section</label>
+        <input id="section" type="text" placeholder="Enter section" />
+      </div>
+    </div>
+
+    <div class="component-box">
+      <div class="component-header">
+        <div>Component</div>
+        <div>Items</div>
+        <div>Total (%)</div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="component-row">
+        <div class="comp-title">Quiz</div>
+        <div class="comp-items" id="quizContainer"></div>
+        <div class="comp-total" id="quizTotal">0.00%</div>
+      </div>
+      <div class="actions-row">
+        <button id="addQuizBtn" class="btn btn-green" type="button">+ Add Quiz</button>
+      </div>
+
+      <!-- LAB -->
+      <div class="component-row">
+        <div class="comp-title">Laboratory</div>
+        <div class="comp-items" id="labContainer"></div>
+        <div class="comp-total" id="labTotal">0.00%</div>
+      </div>
+      <div class="actions-row" style="margin-top:0">
+        <button id="addLabBtn" class="btn btn-green" type="button">+ Add Lab</button>
+      </div>
+
+      <!-- ASSIGNMENT -->
+      <div class="component-row">
+        <div class="comp-title">Assignment</div>
+        <div class="comp-items" id="assignContainer"></div>
+        <div class="comp-total" id="assignTotal">0.00%</div>
+      </div>
+      <div class="actions-row" style="margin-top:0">
+        <button id="addAssignBtn" class="btn btn-green" type="button">+ Add Assignment</button>
+      </div>
+
+      <div class="mini-note">Component totals automatically sync with Quiz/Laboratory/Assignment rows in the grade table.</div>
+    </div>
+
+    <div class="actions-row">
+      <button id="addSubjectBtn" class="btn btn-green" type="button">Add Subject</button>
+      <button id="submitGradesBtn" class="btn btn-blue" type="button">Submit Grades</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="gradeTable">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Grade</th>
+            <th>Equivalent</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="average">Average Grade: <span id="average">0</span></div>
+
+    <div class="section-title">Submitted Records</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Section</th>
+            <th>Average Grade</th>
+            <th>Submission Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody">
+          <tr><td colspan="5" class="no-records">No records submitted yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
